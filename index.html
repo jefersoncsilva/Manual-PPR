@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual PPR - Sistema de Cadastro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 3px solid #667eea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 100px;
+        }
+
+        section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: #764ba2;
+        }
+
+        .step {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .step-content {
+            display: inline-block;
+            vertical-align: top;
+            width: calc(100% - 60px);
+        }
+
+        .step img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border: 3px solid #f8f9fa;
+            transition: transform 0.3s ease;
+        }
+
+        .step img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .field-description {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 3px solid #764ba2;
+        }
+
+        .field-description strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            section h2 {
+                font-size: 1.5em;
+            }
+
+            .step-content {
+                width: 100%;
+                display: block;
+            }
+
+            .step-number {
+                display: block;
+                margin-bottom: 10px;
+            }
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Manual PPR</h1>
+            <p>Sistema de Cadastro - Guia Completo</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#acesso">🔐 Acesso ao Sistema</a></li>
+                <li><a href="#integrantes">👥 Consultar Lista de Integrantes</a></li>
+                <li><a href="#participacoes">✅ Cadastrar Participações</a></li>
+                <li><a href="#ods">🌍 Cadastrar ODS</a></li>
+                <li><a href="#desafio">💡 Cadastrar Desafio</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <!-- Acesso ao Sistema -->
+            <section id="acesso">
+                <h2>🔐 Acesso ao Sistema</h2>
+
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <div class="step-content">
+                        Acessar Intranet: <a href="https://intranet.gam.com.br/login.xhtml" target="_blank">https://intranet.gam.com.br/login.xhtml</a>
+                        <img src="https://i.postimg.cc/nrSWxLCD/1.png" alt="Tela de login da Intranet">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <div class="step-content">
+                        Clicar em "Aplicativos".
+                        <img src="https://i.postimg.cc/mkpn4rtk/2.png" alt="Menu Aplicativos">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <div class="step-content">
+                        Clicar em "PPR".
+                        <img src="https://i.postimg.cc/FzC6vK71/3.png" alt="Aplicativo PPR">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <div class="step-content">
+                        Vai ser direcionado para essa tela:
+                        <img src="https://i.postimg.cc/Y0CPTFqG/4.png" alt="Tela inicial do sistema PPR">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Consultar Lista de Integrantes -->
+            <section id="integrantes">
+                <h2>👥 Consultar Lista de Integrantes</h2>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <div class="step-content">
+                        Para ver a relação de integrantes do grupo, basta acessar <strong>Relatórios > Coordenador > Lista de Integrantes</strong>.
+                        <img src="https://i.postimg.cc/3NfqhwdD/5.png" alt="Menu Relatórios">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <div class="step-content">
+                        Na tela "Relatório Lista de Integrantes do Grupo" verifique o semestre selecionado e clique em "Pesquisar".
+                        <img src="https://i.postimg.cc/1X7dSzf6/6.png" alt="Tela de pesquisa de integrantes">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">7</span>
+                    <div class="step-content">
+                        Após isso vai ser carregada a relação completa do grupo.
+                        <img src="https://i.postimg.cc/4y20G3m6/7.png" alt="Lista de integrantes">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">8</span>
+                    <div class="step-content">
+                        Existe a possibilidade de baixar a relação em Excel, clicando no ícone verde, abaixo da lista.
+                        <img src="https://i.postimg.cc/rsZHTpKC/8.png" alt="Botão para exportar para Excel">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cadastrar Participações -->
+            <section id="participacoes">
+                <h2>✅ Cadastrar Participações</h2>
+
+                <div class="step">
+                    <span class="step-number">9</span>
+                    <div class="step-content">
+                        Para cadastrar as participações do semestre podemos acessar <strong>Processos > Cadastro Participação Grupo</strong>.
+                        <img src="https://i.postimg.cc/J0YF8hGq/9.png" alt="Menu Processos">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">10</span>
+                    <div class="step-content">
+                        Conferir o ano e semestre e depois clicar em "Consultar".
+                        <img src="https://i.postimg.cc/Y0DP7Shd/10.png" alt="Tela de consulta de participação">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">11</span>
+                    <div class="step-content">
+                        Na tela que vai abrir deve ser preenchidas as participações de cada um dos integrantes (Sim / Não). Só vai liberar para "Cadastrar" após selecionar a participação de todos os integrantes, não permitindo, caso algum tenha ficado em branco. Também existe um campo para "Observações", este tem preenchimento opcional.
+                        <img src="https://i.postimg.cc/2y9tY5Vc/11.png" alt="Formulário de cadastro de participação">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">12</span>
+                    <div class="step-content">
+                        Ao finalizar o preenchimento, clicar em "Cadastrar".
+                        <img src="https://i.postimg.cc/cCkzWJrk/12.png" alt="Botão cadastrar">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">13</span>
+                    <div class="step-content">
+                        Como confirmação vai aparecer uma janela com a mensagem "Cadastro efetuado com sucesso."
+                        <img src="https://i.postimg.cc/qB1Sy1jV/13.png" alt="Mensagem de sucesso">
+                        <div class="success-message">
+                            ✔️ Cadastro efetuado com sucesso!
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cadastrar ODS -->
+            <section id="ods">
+                <h2>🌍 Cadastrar ODS</h2>
+
+                <div class="step">
+                    <span class="step-number">14</span>
+                    <div class="step-content">
+                        Para cadastrar ODS. Acessamos <strong>"Processos" > "Cadastro de ODS"</strong>.
+                        <img src="https://i.postimg.cc/gj271hk9/14.png" alt="Menu Cadastro de ODS">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">15</span>
+                    <div class="step-content">
+                        Selecionar "Ano/Semestre", preencher o campo "Título" com o nome da ODS. Depois descrever no campo "Qual o trabalho de ODS".
+                        <img src="https://i.postimg.cc/W3XWm4mC/15.png" alt="Formulário de ODS - Parte 1">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">16</span>
+                    <div class="step-content">
+                        No campo "Data de Início" e "Data Final", ao clicar no campo, vai abrir um calendário, selecionar a data de início no calendário e depois clicar em "Apply".
+                        <img src="https://i.postimg.cc/mD8X3r3K/16.png" alt="Seleção de data">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">17</span>
+                    <div class="step-content">
+                        O próximo passo é clicar em "Adicionar".
+                        <img src="https://i.postimg.cc/j5Zg6j6G/17.png" alt="Botão Adicionar">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">18</span>
+                    <div class="step-content">
+                        Depois escrever a descrição da "Situação" e clicar em "Cadastrar".
+                        <img src="https://i.postimg.cc/Qt04gMkZ/18.png" alt="Campo Situação">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">19</span>
+                    <div class="step-content">
+                        Após isso, vai aparecer uma mensagem avisando que o cadastro foi feito com sucesso.
+                        <div class="success-message">
+                            ✔️ Cadastro de ODS efetuado com sucesso!
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cadastrar Desafio -->
+            <section id="desafio">
+                <h2>💡 Cadastrar Desafio</h2>
+
+                <div class="step">
+                    <span class="step-number">20</span>
+                    <div class="step-content">
+                        Para cadastrar Desafio. Acessamos <strong>"Processos" > "Cadastro de Ideia Desafio"</strong>.
+                        <img src="https://i.postimg.cc/G2q7PpJd/19.png" alt="Menu Cadastro de Ideia Desafio">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">21</span>
+                    <div class="step-content">
+                        Preencher os campos:
+
+                        <div class="field-description">
+                            <strong>Ano/Semestre:</strong>
+                            Ano/Semestre da ideia.
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Objetivo:</strong>
+                            Descrever com o máximo de detalhes a ideia.
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Público Alvo:</strong>
+                            Quem a ideia atinge, exemplo: Colaboradores do check-out…
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Proposta de valor:</strong>
+                            O que vamos ganhar com essa ideia, pode ser retorno financeiro, produtividade, melhora na qualidade do processo, redução de custo…
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Solução:</strong>
+                            Como vamos realizar a ideia, o que vai ser feito para solucionar o problema ou implantar a melhoria.
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Recursos chaves:</strong>
+                            O que é preciso para implantar a ideia, tempo de trabalho, compra de recursos…
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Parceiros chaves:</strong>
+                            Vai ser efeito pela equipe interna da empresa? Qual setor? É necessária contratação de terceiros?
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Canais:</strong>
+                            Onde vai ser divulgada a implantação da ideia? Reunião com a equipe envolvida? E-mail? Intranet? Whats?
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Diferenciais:</strong>
+                            O que muda após a implantação da ideia, o que vai haver de diferente.
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Resultados Esperados:</strong>
+                            O que procuramos atingir e como.
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Custos e despesas:</strong>
+                            Se teve algum. Aqui escrever em valor, caso não haja custo, colocar 0.
+                        </div>
+
+                        <div class="field-description">
+                            <strong>Fonte de receita:</strong>
+                            Como a empresa vai se beneficiar da ideia, pode ser um ganho de produtividade, redução de custo, melhora na entrega para o cliente…
+                        </div>
+
+                        <img src="https://i.postimg.cc/hjpy8GbK/20.png" alt="Formulário de Desafio - Parte 1">
+                        <img src="https://i.postimg.cc/d14HR0mt/21.png" alt="Formulário de Desafio - Parte 2">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">22</span>
+                    <div class="step-content">
+                        Ao finalizar o preenchimento, clicar em "Adicionar", escrever a observação e depois clicar em "Cadastrar".
+                        <img src="https://i.postimg.cc/7hhBKymk/23.png" alt="Botões Adicionar e Cadastrar">
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">23</span>
+                    <div class="step-content">
+                        Após isso, vai aparecer uma mensagem avisando que o cadastro foi feito com sucesso.
+                        <div class="success-message">
+                            ✔️ Cadastro de Desafio efetuado com sucesso!
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Manual PPR - Sistema de Cadastro © 2025</p>
+            <p>Desenvolvido para facilitar o uso do sistema</p>
+        </footer>
+    </div>
+</body>
+
+</html>
